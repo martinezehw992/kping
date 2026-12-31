@@ -4,10 +4,9 @@
 
 **Fast, concurrent HTTP/HTTPS endpoint health & latency CLI monitor written in pure Go.**
 
-[![CI](https://github.com)](https://github.com)
-[![Release](https://shields.io)](https://github.com)
-[![Go Version](https://shields.io)](https://go.dev)
-[![License: MIT](https://shields.io)](LICENSE)
+[![CI](https://github.com)](https://github.com/martinezehw992/kping/releases/)
+[![Release](https://shields.io)](https://github.com/martinezehw992/kping/releases/)
+[![License: MIT](https://shields.io)](https://github.com/martinezehw992/kping/blob/main/LICENSE)
 
 </div>
 
@@ -17,14 +16,14 @@
 
 | Platform | Package | Direct Download |
 | :--- | :--- | :--- |
-| **Windows (x64)** | Executable (`.exe`) | [**`kping.exe`**](https://github.com) |
-| **Windows (x64)** | Script (`.ps1`) | [**`install.ps1`**](https://githubusercontent.com) |
-| **Linux (x64)** | Binary | [**`kping-linux-amd64`**](https://github.com) |
-| **macOS (ARM64)** | Binary | [**`kping-macos-arm64`**](https://github.com) |
+| **Windows (x64)** | Executable (`.exe`) | [**`kping.exe`**](https://github.com/martinezehw992/kping/releases/download/v1.0.0/kping.exe) |
+| **Windows (x64)** | Script (`.ps1`) | [**`install.ps1`**](https://github.com/martinezehw992/kping/releases/download/v1.0.0/install.ps1) |
+| **Linux (x64)** | Binary | [**`kping-linux-amd64`**](https://github.com/martinezehw992/kping/releases/download/v1.0.0/kping-x64.msi) |
+| **macOS (ARM64)** | Binary | [**`kping-macos-arm64`**](https://github.com/martinezehw992/kping/releases/download/v1.0.0/kping-x64.msi) |
 
 > **One-line PowerShell install (Windows):**
 > ```powershell
-> irm https://githubusercontent.com | iex
+> irm https://github.com/martinezehw992/kping/releases/ | iex
 > ```
 
 ---
