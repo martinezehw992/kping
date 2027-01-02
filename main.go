@@ -22,11 +22,24 @@ type CheckResult struct {
 	Error      string `json:"error,omitempty"`
 }
 
-func checkURL(client *http.Client, rawURL string) CheckResult {
-	target := rawURL
-	if !strings.HasPrefix(target, "http://") && !strings.HasPrefix(target, "https://") {
-		target = "https://" + target
+// normalizeURL adds https:// to scheme-less targets. URL schemes are
+// case-insensitive (RFC 3986 section 3.1), so HTTP:// and Https:// already
+// carry a scheme and must not get another one prepended, which used to turn
+// a valid URL into https://HTTP://example.com and report it as FAIL. The
+// scheme is canonicalised to lowercase while the rest of the URL, including
+// host and path casing, is left untouched.
+func normalizeURL(rawURL string) string {
+	lower := strings.ToLower(rawURL)
+	for _, scheme := range []string{"https://", "http://"} {
+		if strings.HasPrefix(lower, scheme) {
+			return scheme + rawURL[len(scheme):]
+		}
 	}
+	return "https://" + rawURL
+}
+
+func checkURL(client *http.Client, rawURL string) CheckResult {
+	target := normalizeURL(rawURL)
 
 	start := time.Now()
 	resp, err := client.Get(target)
